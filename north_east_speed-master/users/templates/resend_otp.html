@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %} Register | North East Speed {% endblock title %}
+
+{% block content %}
+
+  <div class="form-container">
+    <form class="login-form" method="POST">
+      {% csrf_token %}
+      <input type="submit" name="resend" value="Resend OTP">
+    </form>
+  </div>
+  
+{% endblock content %}

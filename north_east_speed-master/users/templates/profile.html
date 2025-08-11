@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+
+{% block title %} Profile | North East Speed {% endblock title %}
+
+{% block content %}
+
+	<section class="user-profile-section container">
+		<div class="profile">
+		  <div class="profile-avater">
+		    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR7rAXspe1a2jEJ0Ml5kaRrz0SUQsyJv2vHSFbzHXxeVw&s" alt="">
+		  </div>
+		  <div class="profile-details">
+		    <table>
+		      <tr>
+		        <td>Username</td>
+		        <td>{{user.username}}</td>
+		      </tr>
+		      <tr>
+		        <td>Mobile Number</td>
+		        <td>{{user.phone_number}}</td>
+		      </tr>
+		      <tr>
+		        <td>Name</td>
+		        <td>{{user.profile.first_name}} {{user.profile.last_name}}</td>
+		      </tr>
+		      <tr>
+		        <td>Gender</td>
+		        <td>{{user.profile.gender}}</td>
+		      </tr>
+		      <tr>
+		        <td>Referral code</td>
+		        <td>{{user.profile.referral_code}}</td>
+		      </tr>
+		       <tr>
+		        <td></td>
+		        <td><a href="{% url 'users-profile-update' user.id %}" title=""><button class="button">Edit</button></a></td>
+		      </tr>
+		      <tr>
+		      	{% if user.profile.paid %}
+		        <td>Paid</td>
+		        {% else %}
+		        <td><a href="{% url 'qr_payment' %}" title=""><button class="button">Pay Now</button></a></td>
+		        {% endif %}
+		      </tr>
+		      <tr>
+		        <td></td>
+		        <td><a href="{% url 'user-logout' %}" title=""><button class="button">Logout</button></a></td>
+		      </tr>
+		    </table>
+		  </div>
+		</div>
+		<div class="info-container">
+		    <div class="address-card">
+		    <h1>User Address</h1>
+		    <hr>
+		    {% if user.profile.address_created %}
+		    <div class="addresses">
+		      <table>
+		        <tr>
+		          <td>Village</td>
+		         <td>{{address.village}}</td>
+		        </tr>
+		        <tr>
+		          <td>P.O</td>
+		          <td>{{address.post_office}}</td>
+		        </tr>
+		         <tr>
+		          <td>P.S</td>
+		          <td>{{address.police_station}}</td>
+		        </tr>
+		         <tr>
+		          <td>District</td>
+		          <td>{{address.district}}</td>
+		        </tr>
+		         <tr>
+		          <td>State</td>
+		          <td>{{address.state}}</td>
+		        </tr>
+		        <tr>
+		          <td>Pin Code</td>
+		          <td>{{address.pin_code}}</td>
+		        </tr>
+		        <tr>
+		          <td></td>
+		          <td><a href="{% url 'address_update' user.id %}" title=""><button class="button">Edit</button></a></td>
+		        </tr>
+		      </table>
+		    </div>
+		    {% else %}
+		    <a href="{% url 'address_add' user.id %}" title=""><button class="button" type="button" action="">Add</button></a> 
+		    {% endif %}
+		  </div>
+
+		  <div class="referral-card">
+		    <h1>Referrals</h1>
+		    <hr>
+		    <div class="referrals">
+		      <table>
+		      	{% for referral in referrals %}
+		      	<tr>
+		      		<td>{{ referral.referred.username }}</td>
+		      		<td>{{ referral.referred }}</td>
+		      	</tr>
+		      	{% endfor %}        
+		      </table>    
+		    </div>
+		  </div>
+		  <div class="achievement-card">
+		      <h1>Achievements</h1>
+		      <hr>
+		      <div class="achievement"></div>
+		      <table>
+		      	{% for achievement in achievements %}
+		      	<tr>
+		      		<td>{{ achievement.achievement.name }}</td>
+		      	</tr>
+		      	{% endfor %}        
+		      </table>   
+		  </div>
+		</div>
+	</section>
+
+{% endblock content %}

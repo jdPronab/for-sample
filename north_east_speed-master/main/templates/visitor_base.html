@@ -1,0 +1,44 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+	<title>{% block title %} {% endblock title %}</title>
+	<link rel="stylesheet" href="{% static 'css/base.css' %}">
+	<link rel="stylesheet" href="{% static 'css/style.css' %}">
+	<link rel="stylesheet" href="{% static 'css/login.css' %}">
+</head>
+<body>
+
+	<nav class='navbar'>
+		<div class="mobile-nav">
+			<div class="logo">
+				<h1>Logo</h1>
+			</div>
+			<i class="fa fa-bars" id="ham-menu"></i>
+		</div>
+		<ul class="nav-link" id="mobile-menu">
+			{% if request.user.is_athenticated %}
+			<li><a href="{% url 'user-profile' %}" title="">Home</a></li>
+			<li><a href="#" title="">Gallery</a></li>
+			<li><a href="#" title="">Contact us</a></li>
+			{% else %}
+			<li><a href="#" title="">Home</a></li>
+			<li><a href="#" title="">Gallery</a></li>
+			<li><a href="#" title="">Contact us</a></li>
+			<li><a href="#" title="">Register</a></li>
+			<li><a href="#" title="">Login</a></li>
+			{% endif %}
+		</ul>
+	</nav>
+
+	{% block content %}
+	{% endblock content %}
+
+	<script type="text/javascript" src="{% static 'script/script.js' %}"></script>
+</body>
+</html>

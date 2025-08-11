@@ -1,0 +1,70 @@
+from django.urls import path
+from rest_framework.authtoken.views import obtain_auth_token
+from .views import (CreateUserAPIView, LogoutUserAPIView, CurrentUserView,
+                    AddReferralAPIView,
+                    BalanceAPIView,
+                    UserReferralsLevel1APIView,
+                    UserReferralsLevel2APIView,
+                    UserReferralsLevel3APIView,
+                    GameIdAPIView,
+                    ResultAPIView,
+                    BettingAPIView,
+                    RechargeAPIView,
+                    GetUserView,
+                    OtpSendAPIView,
+                    OtpCheckAPIView,
+                    BankCardAPIView,
+                    WithdrawalAPIView,
+                    AdminRechargeAPIView,
+                    AdminRechargeUpdateAPIView,
+                    AdminWithdrawalAPIView,
+                    AdminWithdrawalUpdateAPIView,
+                    AdminBankCardAPIView,
+                    APKAPIView,
+                    ManualResultAPIView,
+                    ManualResultGetAPIView,
+                    SiteSettingAPIView,
+                    ResultPaginationAPIView,
+                    OrderPaginationAPIView,
+                    AllOrdersAPIView,
+                    )
+
+urlpatterns = [
+    path('auth/login/', obtain_auth_token, name='auth_user_login'),
+    path('auth/register/', CreateUserAPIView.as_view(), name='auth_user_create'),
+    path('auth/logout/', LogoutUserAPIView.as_view(), name='auth_user_logout'),
+    path('user/', CurrentUserView.as_view(), name='current_user'),
+    path('user/<int:id>/', GetUserView.as_view(), name='get_user'),
+    path('referral/add/', AddReferralAPIView.as_view(), name='add_referral'),
+    path('balance/', BalanceAPIView.as_view(), name='balance'),
+    path('referrals/level1/', UserReferralsLevel1APIView.as_view(), name='level1_referrals'),
+    path('referrals/level2/', UserReferralsLevel2APIView.as_view(), name='level2_referrals'),
+    path('referrals/level3/', UserReferralsLevel3APIView.as_view(), name='level2_referrals'),
+    
+    path('gameid/', GameIdAPIView.as_view(), name='gameid'),
+    path('result/', ResultAPIView.as_view(), name='result'),
+    path('pageresult/', ResultPaginationAPIView.as_view(), name='result-page'),
+    path('betting/', BettingAPIView.as_view(), name='betting'),
+
+    path('recharge/', RechargeAPIView.as_view(), name='rechage'),
+    path('withdraw/', WithdrawalAPIView.as_view(), name="withdraw"),
+
+    path('verify/send/', OtpSendAPIView.as_view(), name="send_otp"),
+    path('verify/check/', OtpCheckAPIView.as_view(), name="check_otp"),
+    path('bankcard/', BankCardAPIView.as_view(), name='bankcard'),
+
+    # admin
+    path('admin/recharge/<int:pk>/', AdminRechargeUpdateAPIView.as_view(), name='admin_rechage_pk'),
+    path('admin/recharge/', AdminRechargeAPIView.as_view(), name='admin_rechage'),
+    path('admin/withdraw/', AdminWithdrawalAPIView.as_view(), name='admin_withdraw'),
+    path('admin/withdraw/<int:pk>/', AdminWithdrawalUpdateAPIView.as_view(), name='admin_withdraw_pk'),
+    path('admin/bankcard/<int:pk>/', AdminBankCardAPIView.as_view(), name='admin_bankcard'),
+
+    path('apk/', APKAPIView.as_view(), name='apk_download'),
+
+    path('manualresult/', ManualResultAPIView.as_view(), name='manual_result'),
+    path('manualresult/<int:pk>/', ManualResultGetAPIView.as_view(), name='manual_result_get'),
+    path('sitesettings/', SiteSettingAPIView.as_view(), name='site_setting'),
+    path('pageorders/', OrderPaginationAPIView.as_view(), name='page_orders'),
+    path('orders/', AllOrdersAPIView.as_view(), name='orders'),
+]

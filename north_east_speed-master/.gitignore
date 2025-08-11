@@ -1,0 +1,17 @@
+**.swp
+__pycache__/
+__pycache__
+web
+public/
+public/static/
+media/achievement_images
+media/achievement_images/
+media/prize_images
+media/prize_images/
+media/profile_images
+media/profile_images/
+media
+media/
+
+env
+.env

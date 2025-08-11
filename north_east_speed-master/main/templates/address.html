@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %} Verify | North East Speed {% endblock title %}
+
+{% block content %}
+
+  <div class="form-container">
+    <h2>Address</h2>
+    <form class="login-form" method="POST">
+      {% csrf_token %}
+      {{ form.village}}
+      {{ form.post_office}}
+      {{ form.police_station}}
+      {{ form.district}}
+      {{ form.state}}
+      {{ form.pin_code}}
+      <input type="submit" name="address" value="Save">
+    </form>
+  </div>
+  
+
+{% endblock content %}

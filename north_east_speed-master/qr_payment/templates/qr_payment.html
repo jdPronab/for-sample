@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %} Payment | North East Speed {% endblock title %}
+
+{% block content %}
+
+<div class="qr_payment_container container">
+    <div class="qr_payment_code_container">
+        <p>Pay scaning the QR code below</p>
+        {% for code in codes %}
+        <p class="paymet_amount">Payment Amount: ₹1000</p>
+        <p>Less than ₹1000 will not be verified and the payment will not be refunded.</p>
+        <img class="qr_image" src="{{ code.code_image.url }}" alt="{{ code.text }}">
+        {% endfor %}
+    </div>
+    <a href="{% url 'upload_screenshot' user.id %}">Upload screenshoot</a>
+</div>
+
+{% endblock content %}

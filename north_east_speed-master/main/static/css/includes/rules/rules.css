@@ -1,0 +1,31 @@
+.rules{
+    /* background: var(--bluish-black); */
+    background: var(--primary-bg);
+    padding-block: 84px;
+}
+.rules__container h1 {
+    font-size: 34px;
+    color: var(--slion-bluish);
+    font-family: var(--third-font);
+}
+
+.rules__container ul li p{
+    font-size: 18px;
+    color: var(--sdeer-gray);
+    font-weight: 800;
+    padding-block: 24px;
+    font-family: var(--sixth-font);
+    padding-inline: 16px;
+}
+
+.rules__container ul li:hover{
+    background: var(--fbc-umbrella);
+	background: -webkit-linear-gradient(to right, var(--grad-umbrella)); 
+	background: linear-gradient(to right, var(--grad-umbrella));
+}
+
+@media screen and (max-width: 1024px){
+    .rules__container h1{
+        padding-inline: 16px;
+    }
+}

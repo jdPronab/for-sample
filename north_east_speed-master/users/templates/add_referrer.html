@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block title %} Referral | North East Speed {% endblock title %}
+
+{% block content %}
+
+  <div class="form-container">
+    <h2>Add Referrer</h2>
+    <p class="refer_p">I don't have a referral code then go to <a href="{% url 'users-profile' user.username %}">PROFILE</a> </p>
+    <form class="login-form" method="POST">
+      {% csrf_token %}
+      {{ form.referral_code }}
+      <input type="submit" name="referral" value="Add Referrer">
+    </form>
+  </div>
+  
+
+{% endblock content %}

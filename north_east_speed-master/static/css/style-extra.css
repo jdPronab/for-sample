@@ -1,0 +1,191 @@
+/* ====================== Navigation menu ================
+========================================================== */
+/* nav{
+	height: 10vh;
+	background: #2C3333;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+} */
+
+/* .navbar{
+	position: fixed;
+	width: 100%;
+}
+ */
+nav ul li a{
+	color: #CBE4DE;
+	font-size: 2em;
+}
+
+.nav-link{
+	display: flex;
+	align-items: center;
+	flex-direction: column;
+}
+
+.nav-link li{
+	padding: 1rem;
+}
+
+.mobile-nav{
+	background: #2C3333;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 2rem 2.5rem;
+}
+
+.mobile-nav .logo{
+	color: #CBE4DE;
+	font-size: 1.8rem;
+}
+.mobile-nav i{
+	color: #0E8388;
+	font-size: 1.8rem;
+}
+
+#mobile-menu{
+	background: #2E4F4F;
+	position: fixed;
+	height: 80vh;
+	width: 80vw;
+	left: -100vw;
+}
+
+#mobile-menu.active{
+	left: 0;
+}
+
+
+/* ====================== END Navigation menu ================
+============================================================== */
+
+/* ====================== Register Button section ================
+============================================================== */
+
+.register{
+	height: 28vh;
+	background: lightgreen;
+}
+
+.register-div{
+	width: 100%;
+	height: 100%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.register button{
+	background: #0E8388;
+	color: #CBE4DE ;
+	padding: .8rem 1.6rem;
+	font-size: 1.8rem;
+	border: none;
+}
+
+/* ====================== END Register Button section ================
+============================================================== */
+
+/* ====================== Prizes ================
+============================================================== */
+
+.prize-container{
+	padding: 20px;
+}
+
+.prize-container h1{
+	color: #2E4F4F;
+	font-size: 3rem;
+	font-weight: bold;
+	padding: 1.3rem;
+}
+
+.prizes{
+	display: flex;
+	align-items: center;
+	justify-content: space-around;
+	flex-direction: row;
+	flex-wrap: wrap;
+	column-gap: 5px;
+	row-gap: 5px;
+}
+
+.prize{
+	width: 160px;
+	height: 160px;
+}
+
+.prize-container img{
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	border-radius: 15px;
+}
+
+
+
+/* ====================== END Prizes ================
+============================================================== */
+
+@media screen and (min-width: 780px) {
+
+	/* ====================== Navigation menu ====================
+	============================================================== */
+  body {
+    background-color: lightgreen;
+  }
+
+  #ham-menu{
+  	display: None;
+  }
+
+  .navbar{
+  	background: #2C3333;
+  	display: flex;
+  	justify-content: space-between;
+  	align-items: center;
+  	height: 120px;
+  	width: 100%;
+
+  	padding: 1.3rem;
+  }
+
+  .nav-link{
+		display: flex;
+		align-items: center;
+		flex-direction: row;
+		justify-content: flex-end;
+		margin-top: 1rem;
+		padding: 1rem;
+	}
+
+	.mobile-nav{
+		padding: 1rem;
+	}
+
+  #mobile-menu{
+  	background: #2C3333;
+		position: relative;
+/* 		float: right; */
+		left: 0;
+		margin-top: 0;
+		height: 120px;
+	}
+
+	nav ul li a{
+		color: #CBE4DE;
+		font-size: 1.5em;
+	}
+
+	/* ====================== END Navigation menu ================
+	============================================================== */
+
+	.prize{
+		width: 200px;
+		height: 200px;
+	}
+
+
+}

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %} About Us | North East Speed {% endblock title %}
+
+{% block content %}
+<section class="about-us about-us__wellcome">
+    <img src="{% static "images/dahyun.png" %}" alt="">
+    <h1>Wellcome to <br> <span class="about-us__wellcome-span">North East Speed</span></h1>
+</section>
+<section class="about-us__content container">
+    <h1>About <span class="about-us__content-span">North East Speed</span></h1>
+    <p>We are a group of few people who are willing to giveaway to others with a joyful way.
+        It did not took us that long to realize that giving away is a way to create a strong comunity where help can be reached to the wonderful members of the comunity and be benifited. From the start the goal was set with transparency to us that we are going to giveaway in our community to our loyal members.</p>
+</section>
+<section class="about-us__contact_us">
+    {% include 'includes/forms/contact_us.html' %}
+</section>
+{% endblock content %}

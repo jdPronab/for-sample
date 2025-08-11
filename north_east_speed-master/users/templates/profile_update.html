@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %} Profile Update | North East Speed {% endblock title %}
+
+{% block content %}
+
+  <div class="form-container">
+    <h2>Profile Update</h2>
+    <form class="login-form" method="POST">
+      {% csrf_token %}
+      {{ form.first_name }}
+      {{ form.last_name }}
+      {{ form.gender }}
+      {{ form.bio  }}
+      <input type="submit" name="profile" value="Save">
+    </form>
+  </div>
+  
+
+{% endblock content %}

@@ -1,0 +1,51 @@
+.upload_container{
+    margin-top: 130px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.upload_container h1{
+    font-size: 24px;
+}
+
+.upload_form{
+    margin-top: 30px;
+    margin-bottom: 100px;
+    display: flex;
+    flex-direction: column;
+}
+
+.upload_form input,
+.upload_form input[type=file]{
+    /* width: 350px; */
+    max-width: 100%;
+    color: #444;
+    padding: 10px 20px;
+    background: #fff;
+    border-radius: 10px;
+    border: 1px solid #555;
+    margin: 10px 10px;
+}
+
+.upload_form input[type=text]{
+    padding-block: 30px;
+    
+}
+
+.upload_form input[type=file]::file-selector-button {
+    margin-right: 20px;
+    border: none;
+    background: #084cdf;
+    padding: 10px 20px;
+    border-radius: 10px;
+    color: #fff;
+    cursor: pointer;
+    transition: background .2s ease-in-out;
+}
+
+.upload_form input[type=submit]{
+    background-color: #084cdf;
+    color: #fff;
+}

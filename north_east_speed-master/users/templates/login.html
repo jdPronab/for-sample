@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %} Login | North East Speed {% endblock title %}
+
+{% block content %}
+
+  <div class="form-container">
+    <h2>Login</h2>
+    <form class="login-form" method="POST">
+
+      {% csrf_token %}
+      {{ form.username }}
+      {{ form.password }}
+      <input type="submit" name="login" value="Login">
+    </form>
+    <div class="login-extra">
+      <p class="forgot"><a href="{% url 'password_reset' %}"> Forgot password?</a></p>
+      <p>If you don't have an account? <a href="{% url 'user-register' %}"> Register </a></p>
+    </div>
+  </div>
+
+
+
+
+{% endblock content %}

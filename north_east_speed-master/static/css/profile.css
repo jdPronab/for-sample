@@ -1,0 +1,245 @@
+.user-profile-section{
+  margin-bottom: 64px;
+}
+
+.profile .profile-details{
+  align-items: center;
+}
+
+.profile .profile-details table tr td{
+  color: var(--secondary-font-color);
+  font-size: 24px;
+}
+
+.info-container div{
+  background: var(--secondary-bg)
+}
+
+
+.button {
+  cursor: pointer;
+  border: none;
+  padding: 6px 20px;
+  border-radius: 10px;
+
+  color: var(--primary-font-color); 
+  background-color: var(--lion-bluish);
+  font-size: 20px;
+  font-weight: 800;
+}
+
+@media screen and (max-width: 600px) {
+  .profile{
+    flex-direction: column;
+    align-items:center;
+    justify-content:center;
+  }
+
+  .profile-avater{
+    width: 80%;
+  }
+
+  .info-container{
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  .profile .profile-details table tr td{
+    color: var(--secondary-font-color);
+    font-size: 20px;
+  }
+
+  .button{
+    font-size: 18px;
+  }
+}
+
+@media screen and (max-width: 520px) {
+  .button{
+    padding: 10px 10px; 
+    font-size: 16px;
+  }
+
+  .info-container{
+    margin: 8px 8px;
+  }
+}
+
+@media screen and (max-width: 350px) {  
+  .profile-details table tr td{
+    padding: 0 0;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+/*
+.user-profile-section{
+  margin-top: 120px;
+  max-width: 900px;
+  margin-inline: auto;
+}
+
+.profile{
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  padding: 3em;
+  background: #90e0ef;
+}
+
+.profile-avater img{
+  border-radius: 2em;
+}
+
+.profile-details h2{
+  color: #023e8a;
+  font-size: 1.33rem;
+  padding: .223rem;
+}
+
+td{
+  padding: 0 1.66rem 0 0;
+}
+
+.info-container{
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.address-card, .referral-card, .achievement-card{
+  background: #ade8f4;
+/*   width: 340px; 
+  width: 100%;
+  height: 100%;
+/*   height: 400px; */
+/*   border-radius: 1em; */
+/*   display: flex;
+  flex-direction: column;
+  align-items: center; 
+}
+
+.address-card h1, .referral-card h1, .achievement-card h1{
+  text-align: center;
+}
+
+.addresses{
+  width: 65%;
+  margin: 0 auto;
+}
+
+.referrals{
+  width: 50%;
+  margin: 0 auto;
+}
+
+.referrals table{
+  height: 100%;
+  overflow-y: scroll;
+}
+
+
+
+@media screen and (max-width: 900px) {
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*
+.user-profile-section{
+  margin-top: 120px;
+  max-width: 900px;
+  margin-inline: auto;
+}
+
+.profile{
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  padding: 3em;
+  background: #90e0ef;
+}
+
+.profile-avater img{
+  border-radius: 2em;
+}
+
+.profile-details h2{
+  color: #023e8a;
+  font-size: 1.33rem;
+  padding: .223rem;
+}
+
+td{
+  padding: 0 1.66rem 0 0;
+}
+
+.info-container{
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.address-card, .referral-card, .achievement-card{
+  background: #ade8f4;
+/*   width: 340px; 
+  width: 100%;
+  height: 100%;
+/*   height: 400px; */
+/*   border-radius: 1em; */
+/*   display: flex;
+  flex-direction: column;
+  align-items: center; 
+}
+
+.address-card h1, .referral-card h1, .achievement-card h1{
+  text-align: center;
+}
+
+.addresses{
+  width: 65%;
+  margin: 0 auto;
+}
+
+.referrals{
+  width: 50%;
+  margin: 0 auto;
+}
+
+.referrals table{
+  height: 100%;
+  overflow-y: scroll;
+}
+
+
+
+@media screen and (max-width: 900px) {
+  .info-container{
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .info-container{
+    grid-template-columns: 1fr;
+  }
+}*/

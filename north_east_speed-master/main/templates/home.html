@@ -1,0 +1,56 @@
+
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %} Home | North East Speed {% endblock title %}
+
+{% block content %}
+
+{% if not user.is_authenticated %}
+
+	<section class="register-container container m-t border-radius-8">
+		<div class="hero-image" style="background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('{% static "images/dahyun.png" %}')">
+		  <div class="hero-text">
+		    <h1>North East Speed</h1>
+		    <p>Wellcome to North East Speed, if you don't have account register here</p>
+		    <a href="{% url 'user-register' %}">
+		    	<button class="btn register-btn border-radius-8">Register</button>
+		    </a>
+		  </div>
+		</div>
+	</section>
+
+{% else %}
+  <div class="placeholder-container">
+  </div>
+{% endif %}
+
+
+	<section class="prize-section container border-radius-8">
+		<h1>Our Prizes</h1>
+		{% for category in categories %}
+		<div class="prize-container border-radius-8 ">
+			<h1>{{category.catergory}} Prizes</h1>
+			<div class="prizes grid-prizes border-radius-8 ">
+				{% for key, value in prizes.items %}
+				{% if key == category %}
+				{% for prize in value%}
+				<div class="prize-card pad-b-1em ">
+					<img src="{{ prize.image.url }}" alt="">
+					<h2>{{prize.name}}</h2>
+					<div class="prize-counter">
+            			<h3>{{ prize.quantity }}</h3>
+					</div>
+				</div>
+				{% endfor %}
+				{% endif %}
+				{% endfor %}
+			</div>
+		</div>
+		{% endfor %}
+	</section>
+	<section class="rules">
+		{% include 'includes/rules/rules.html' %}
+	</section>
+	
+{% endblock content %}

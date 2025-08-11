@@ -1,0 +1,9 @@
+.refer_p{
+    padding-inline: 20px;
+    color: var(--primary-font-color);
+    font-size: 23px;
+}
+
+.refer_p a{
+    color: aliceblue;
+}

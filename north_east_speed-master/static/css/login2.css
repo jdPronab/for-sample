@@ -1,0 +1,39 @@
+.login-container{
+	max-width: 600px;
+	width: 70%;
+	margin: 20px auto;
+	border: 1px solid blue;
+}
+
+.login-container li {
+	list-style: none;
+	padding: 1.7rem;
+}
+
+.login-container form .btn{
+	padding: 12px;
+	margin: 10px auto;
+	align-self: center;
+}
+
+.login-container h1{
+	text-align: center;
+	font-size: 2em;
+	font-weight: bold;
+}
+
+.login-container p{
+	padding: 12px;
+}
+
+form{
+	padding: 5rem;
+}
+
+form li label{
+	padding: 2rem;
+}
+
+form li input{
+	padding: 20px;
+}
